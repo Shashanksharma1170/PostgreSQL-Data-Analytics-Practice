@@ -1,0 +1,177 @@
+CREATE TABLE employees (
+    employee_id INT PRIMARY KEY,
+    employee_name VARCHAR(100),
+    department VARCHAR(50),
+    salary NUMERIC(10,2),
+    joining_date DATE,
+    city VARCHAR(50),
+    age INT,
+    bonus NUMERIC(10,2),
+    manager_id INT
+);
+
+INSERT INTO employees
+(employee_id, employee_name, department, salary, joining_date, city, age, bonus, manager_id)
+VALUES
+(1, 'Aarav Sharma', 'IT', 75000, '2021-03-15', 'Delhi', 28, 10000, 101),
+(2, 'Priya Singh', 'HR', 55000, '2022-06-10', 'Mumbai', 30, 8000, 102),
+(3, 'Rahul Verma', 'Finance', 85000, '2020-01-20', 'Noida', 35, 15000, 103),
+(4, 'Ananya Gupta', 'IT', 95000, '2019-11-05', 'Delhi', 32, 20000, 101),
+(5, 'Amit Kumar', 'Sales', 45000, '2023-02-12', 'Ghaziabad', 26, NULL, 104),
+(6, 'Sneha Patel', 'Marketing', 65000, '2021-08-18', 'Mumbai', 29, 12000, 105),
+(7, 'Rohan Mehta', 'IT', 120000, '2018-05-25', 'Noida', 38, 25000, NULL),
+(8, 'Shivani Das', 'HR', 40000, '2024-01-10', 'Delhi', 24, NULL, 102),
+(9, 'Karan Malhotra', 'Finance', 70000, '2022-09-14', 'Pune', 31, 9000, 103),
+(10, 'Ishita Roy', 'Sales', 60000, '2020-12-01', 'Kolkata', 27, 11000, 104),
+(11, 'Arjun Kapoor', 'IT', 50000, '2023-07-19', 'Delhi', 25, 5000, 101),
+(12, 'Neha Sharma', 'Marketing', 90000, '2019-04-22', 'Mumbai', 34, 18000, 105),
+(13, 'Vikram Singh', 'Finance', 110000, '2017-10-30', 'Noida', 40, NULL, NULL),
+(14, 'Pooja Jain', 'HR', 48000, '2024-03-05', 'Ghaziabad', 23, 3000, 102),
+(15, 'Aditya Verma', 'Sales', 80000, '2021-06-16', 'Pune', 33, 14000, 104),
+(16, 'Simran Kaur', 'IT', 68000, '2022-11-11', 'Chandigarh', 29, NULL, 101),
+(17, 'Mohit Agarwal', 'Marketing', 35000, '2025-01-15', 'Delhi', 22, 2000, 105),
+(18, 'Kavya Nair', 'Finance', 95000, '2018-08-09', 'Mumbai', 36, 16000, 103),
+(19, 'Shubham Yadav', 'Sales', 52000, '2023-05-20', 'Noida', 28, NULL, 104),
+(20, 'Ankit Sharma', 'IT', 60000, '2020-02-17', 'Ghaziabad', 31, 7000, 101);
+
+
+
+
+CREATE TABLE products (
+    product_id INT PRIMARY KEY,
+    product_name VARCHAR(100),
+    category VARCHAR(50),
+    price NUMERIC(10,2),
+    stock INT
+);
+
+
+
+
+INSERT INTO products
+(product_id, product_name, category, price, stock)
+VALUES
+(1, 'Samsung Galaxy Phone', 'Electronics', 25000, 50),
+(2, 'Apple iPhone', 'Electronics', 75000, 30),
+(3, 'HP Laptop', 'Electronics', 55000, 20),
+(4, 'Dell Laptop', 'Electronics', 65000, 15),
+(5, 'Wireless Mouse', 'Accessories', 800, 100),
+(6, 'Mechanical Keyboard', 'Accessories', 2500, 60),
+(7, 'Bluetooth Headphones', 'Accessories', 3500, 45),
+(8, 'Smart Watch', 'Electronics', 5000, 40),
+(9, 'Office Chair', 'Furniture', 8500, 25),
+(10, 'Study Table', 'Furniture', 12000, 18),
+(11, 'USB Cable', 'Accessories', 300, 200),
+(12, 'Power Bank', 'Electronics', 1800, 75),
+(13, 'Monitor', 'Electronics', 15000, 35),
+(14, 'Laptop Stand', 'Accessories', 1200, 80),
+(15, 'Bookshelf', 'Furniture', 7000, 12);
+
+
+
+CREATE TABLE orders (
+    order_id INT PRIMARY KEY,
+    customer_name VARCHAR(100),
+    order_date DATE,
+    amount NUMERIC(10,2),
+    status VARCHAR(30),
+    city VARCHAR(50)
+);
+
+
+
+INSERT INTO orders
+(order_id, customer_name, order_date, amount, status, city)
+VALUES
+(101, 'Rahul Sharma', '2025-01-05', 25000, 'Completed', 'Delhi'),
+(102, 'Priya Verma', '2025-01-12', 55000, 'Completed', 'Mumbai'),
+(103, 'Amit Singh', '2025-01-20', 15000, 'Pending', 'Noida'),
+(104, 'Neha Gupta', '2025-02-02', 75000, 'Completed', 'Delhi'),
+(105, 'Rohan Kumar', '2025-02-15', 3500, 'Cancelled', 'Pune'),
+(106, 'Sneha Patel', '2025-02-22', 12000, 'Completed', 'Mumbai'),
+(107, 'Karan Mehta', '2025-03-05', 8500, 'Pending', 'Noida'),
+(108, 'Ishita Roy', '2025-03-14', 65000, 'Completed', 'Kolkata'),
+(109, 'Arjun Kapoor', '2025-03-25', 1800, 'Cancelled', 'Delhi'),
+(110, 'Pooja Jain', '2025-04-03', 30000, 'Completed', 'Ghaziabad'),
+(111, 'Vikram Singh', '2025-04-10', 45000, 'Pending', 'Mumbai'),
+(112, 'Simran Kaur', '2025-04-18', 90000, 'Completed', 'Chandigarh'),
+(113, 'Mohit Agarwal', '2025-05-02', 5000, 'Completed', 'Delhi'),
+(114, 'Kavya Nair', '2025-05-15', 22000, 'Pending', 'Mumbai'),
+(115, 'Shubham Yadav', '2025-05-25', 80000, 'Completed', 'Noida'),
+(116, 'Ankit Sharma', '2025-06-05', 1200, 'Cancelled', 'Ghaziabad'),
+(117, 'Aarav Sharma', '2025-06-12', 40000, 'Completed', 'Delhi'),
+(118, 'Priya Singh', '2025-06-20', 18000, 'Pending', 'Mumbai'),
+(119, 'Rahul Verma', '2025-07-01', 95000, 'Completed', 'Noida'),
+(120, 'Ananya Gupta', '2025-07-10', 7000, 'Completed', 'Delhi');
+
+
+
+
+
+
+-- Q1. Display the employee name, department and salary of all employees.
+SELECT employee_name,department,salary
+FROM employees
+
+
+-- Q2. Display all unique departments in the company.
+SELECT DISTINCT department
+FROM employees
+
+
+-- Q3. Display employee names with their salaries, renaming salary as Annual_Salary.
+SELECT employee_name,salary as Annual_Salary
+FROM employees
+
+
+-- Q4. Display employee names and their annual salary after a 10% increment.
+SELECT employee_name,salary,salary*1.1 as Reviced_salary
+FROM employees
+
+
+-- Q5. Display employee names and calculate their monthly salary.
+SELECT employee_name,salary,ROUND(salary/12,2) as monthly_salary
+FROM employees
+
+
+-- Q6. Display unique combinations of department and city.
+SELECT DISTINCT department,city
+FROM employees;
+
+
+-- Q7. Display employee names, salaries and bonuses. Replace NULL bonuses with zero.
+SELECT employee_name,salary,
+COALESCE(bonus,0) AS bonus
+FROM employees;
+
+
+-- Q8. Display employee names and calculate total compensation (salary + bonus).
+SELECT employee_name,
+salary,
+salary+COALESCE(bonus,0) AS total_compensation
+FROM employees
+
+
+-- Q9. Display unique product categories and their corresponding prices.
+SELECT DISTINCT category,
+price
+FROM products
+
+
+-- Q10. Display employee details with a calculated column indicating whether
+-- the employee is eligible for a salary package above 6 LPA.
+SELECT employee_name,
+salary,
+CASE
+WHEN salary>600000 THEN 'Elegible'
+ELSE 'Not elegible'
+END AS elegibility
+FROM employees
+
+
+
+
+
+SELECT * FROM employees
+SELECT * FROM products
+SELECT * FROM orders;
