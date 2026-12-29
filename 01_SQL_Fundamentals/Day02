@@ -1,0 +1,66 @@
+-- Q1. Find employees whose salary is greater than 50,000.
+SELECT *
+FROM employees
+Where salary >50000
+
+
+-- Q2. Find employees working in the IT department whose salary exceeds 60,000.
+SELECT *
+FROM employees
+WHERE department='IT' AND salary>60000
+
+
+-- Q3. Find employees who belong to either the HR or Finance department.
+SELECT *
+FROM employees
+WHERE department='HR' OR department= 'Finance'
+
+
+-- Q4. Find employees who are not working in the Sales department.
+SELECT *
+FROM employees
+WHERE NOT department='Sales'
+
+
+-- Q5. Find employees aged between 25 and 35 who earn more than 40,000.
+SELECT *
+FROM employees
+WHERE age BETWEEN 25 AND 35
+AND salary>40000
+
+
+-- Q6. Find employees who live in Delhi and earn less than 70,000 or live
+-- in Mumbai and earn more than 80,000.
+SELECT * 
+FROM employees
+WHERE city='Delhi' AND salary<70000 OR
+city='Mumbai' AND salary>80000
+
+
+-- Q7. Find employees whose salary is not between 30,000 and 60,000.
+SELECT *
+FROM employees
+WHERE NOT salary BETWEEN 30000 AND 60000
+
+
+-- Q8. Find employees who are older than 30 but do not belong to the IT or HR departments.
+SELECT *
+FROM employees
+WHERE age>30 AND 
+department NOT IN('IT','HR')
+
+
+-- Q9. Find employees who have either a salary greater than 1,00,000 or a bonus greater than
+-- 15,000.
+SELECT *
+FROM employees
+WHERE salary>100000 OR bonus>15000
+
+
+-- Q10. Find employees who joined after 1 January 2023 and earn more than 50,000, 
+-- excluding employeesfrom Delhi.
+SELECT *
+FROM employees
+WHERE joining_date > '2023-01-01' 
+AND salary > 50000
+AND city <> 'Delhi';
