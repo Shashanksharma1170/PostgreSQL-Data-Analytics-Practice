@@ -1,0 +1,72 @@
+-- Q1. Display employees in ascending order of salary.
+SELECT *
+FROM employees
+ORDER BY salary;
+
+
+-- Q2. Display employees in descending order of salary.
+SELECT *
+FROM employees
+ORDER BY salary DESC;
+
+
+-- Q3. Find the five highest-paid employees.
+SELECT * 
+FROM employees
+ORDER BY salary DESC
+LIMIT 5;
+
+
+-- Q4. Find the three lowest-paid employees.
+SELECT *
+FROM employees
+ORDER BY salary
+LIMIT 3;
+
+-- Q5. Display employees sorted by department alphabetically and salary in 
+-- descending order within each department.
+SELECT *
+FROM employees
+ORDER BY department,salary DESC
+
+
+-- Q6. Find the second-highest salary using LIMIT and OFFSET.
+SELECT *
+FROM employees
+WHERE salary = (
+    SELECT DISTINCT salary
+    FROM employees
+    ORDER BY salary DESC
+    LIMIT 1 OFFSET 1
+);
+
+
+-- Q7. Display the top five employees based on total compensation (salary + bonus).
+SELECT employee_name,
+salary,
+COALESCE(bonus,0) AS bonus,
+salary + COALESCE(bonus,0) AS total_compensation
+FROM employees
+ORDER BY total_compensation DESC
+LIMIT 5
+
+
+-- Q8. Display employees from positions 6 to 10 when sorted by salary in descending order.
+SELECT * 
+FROM employees
+ORDER BY salary DESC
+LIMIT 5 OFFSET 5;
+
+
+-- Q9. Find the three most expensive products.
+SELECT *
+FROM products
+ORDER BY price DESC
+LIMIT 3;
+
+
+-- Q10. Display the latest five orders based on order date.
+SELECT * 
+FROM orders
+ORDER BY order_date DESC,order_id DESC 
+LIMIT 5;
