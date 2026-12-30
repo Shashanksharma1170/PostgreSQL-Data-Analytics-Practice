@@ -1,0 +1,74 @@
+
+-- Q1. Find employees whose salary is exactly 50,000.
+SELECT *
+FROM employees
+WHERE salary=50000;
+
+
+-- Q2. Find employees whose salary is not equal to 50,000.
+SELECT *
+FROM employees
+WHERE salary<>50000;
+
+
+-- Q3. Find employees whose age is greater than or equal to 30.
+SELECT *
+FROM employees
+WHERE age>=30;
+
+
+-- Q4. Find employees whose salary is less than or equal to 75,000.
+SELECT *
+FROM employees
+WHERE salary<=75000;
+
+
+-- Q5. Find employees whose salary is greater than 40,000 but less than 90,000.
+SELECT *
+FROM employees
+WHERE salary>40000 AND salary<90000;
+
+
+-- Q6. Find employees whose department is neither IT nor Marketing.
+SELECT *
+FROM employees 
+WHERE department NOT IN('IT' , 'Marketing');
+
+
+-- Q7. Find employees who are older than 25 and have a salary greater than 50,000
+-- or a bonus greater than 10,000.
+SELECT *
+FROM employees
+WHERE(
+age>25 AND
+salary >50000 OR
+bonus >10000
+);
+
+
+-- Q8. Find employees whose manager_id is greater than zero.
+SELECT *
+FROM employees
+WHERE manager_id > 0;
+
+
+-- Q9. Find employees who are between 25 and 40 years old but whose salary
+-- is not between 40,000 and 80,000.
+SELECT *
+FROM employees
+WHERE( 
+age BETWEEN 25 AND 40 AND
+salary NOT BETWEEN 40000 AND 80000
+)
+
+
+-- Q10. Find employees who joined before 2022 or earn more than 1,00,000, but
+-- exclude employees from Mumbai.
+
+SELECT *
+FROM employees
+WHERE(
+joining_date<DATE('2022-01-01') OR
+salary>100000 
+)AND
+city <> 'Mumbai';
