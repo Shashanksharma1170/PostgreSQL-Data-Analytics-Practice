@@ -1,0 +1,61 @@
+-- Q1. Find the total number of employees in the company.
+SELECT COUNT (*) as total_employee
+FROM employees;
+
+
+-- Q2. Calculate the total salary expenditure of the company.
+SELECT SUM (salary) as Total_Salary_expenditure
+FROM employees;
+
+
+-- Q3. Find the average salary of all employees.
+SELECT ROUND(AVG(salary),2) as Average_salary
+FROM employees;
+
+-- Q4. Find the highest and lowest salary in the company.
+SELECT 
+MIN(salary) AS lowest_salary,
+MAX(salary) AS highest_salary
+FROM employees
+
+
+-- Q5. Count the number of employees who have received a bonus.
+SELECT COUNT(bonus) AS employees_with_bonus
+FROM employees;
+
+
+-- Q6. Calculate the total bonus paid to employees, treating NULL values as zero.
+SELECT SUM(COALESCE(bonus,0)) as total_Bonus
+FROM employees;
+
+
+-- Q7. Find the average salary of employees earning more than 50,000.
+SELECT
+ROUND(AVG(salary),2) as average_salary
+FROM employees
+WHERE salary > 50000
+
+
+-- Q8. Count the number of unique cities where employees are located.
+SELECT COUNT(DISTINCT city) as unique_cities
+FROM employees;
+
+
+-- Q9. Calculate the total revenue generated from completed orders only.
+SELECT SUM(amount) as Completed_revenue
+FROM orders
+WHERE status = 'Completed'
+
+
+-- Q10. Calculate the total number of completed and pending orders separately 
+-- in a single query.
+SELECT
+    COUNT(*) FILTER (
+        WHERE status = 'Completed'
+    ) AS completed_orders,
+
+    COUNT(*) FILTER (
+        WHERE status = 'Pending'
+    ) AS pending_orders
+
+FROM orders;
