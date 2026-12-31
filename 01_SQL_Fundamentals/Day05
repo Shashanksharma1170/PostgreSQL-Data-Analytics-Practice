@@ -1,0 +1,61 @@
+-- Q1. Find employees whose salary is between 40,000 and 80,000.
+SELECT *
+FROM employees
+WHERE salary BETWEEN 40000 AND 80000;
+
+
+-- Q2. Find employees who belong to IT, HR or Finance departments.
+SELECT *
+FROM employees
+WHERE department IN('IT','HR','Finance');
+
+-- Q3. Find employees whose names start with the letter 'A'.
+SELECT *
+FROM employees
+WHERE employee_name LIKE 'A%';
+
+
+-- Q4. Find employees whose names end with the letter 'n'.
+SELECT *
+FROM employees
+WHERE employee_name LIKE '%n'
+
+
+-- Q5. Find employees whose names contain the substring 'sh'.
+SELECT *
+FROM employees
+WHERE employee_name LIKE '%sh%'
+
+
+-- Q6. Find employees whose names contain exactly five characters.
+SELECT *
+FROM employees
+WHERE employee_name LIKE '_____';
+
+
+-- Q7. Find products whose names contain the word 'phone', regardless of letter case.
+SELECT *
+FROM employees
+WHERE employee_name LIKE '%phone%';
+
+
+-- Q8. Find orders placed between 1 January 2025 and 31 March 2025.
+SELECT *
+FROM orders
+WHERE order_date BETWEEN DATE '01-01-2025' AND DATE '31-03-2025'
+
+
+-- Q9. Find products whose price is between 500 and 5,000 and belong to
+-- Electronics or Accessories.
+SELECT *
+FROM products
+WHERE price BETWEEN 500 AND 5000
+AND category IN ('Electronics','Accessories');
+
+
+-- Q10. Find employees whose names do not start with 'A' and whose department
+-- is not HR or Sales.
+SELECT *
+FROM employees
+WHERE employee_name NOT LIKE 'A%'
+AND department NOT IN ('HR','Sales');
