@@ -1,0 +1,62 @@
+
+-- Q1. Find employees whose bonus is NULL.
+SELECT *
+FROM employees
+WHERE bonus IS NULL;
+
+-- Q2. Find employees whose bonus is not NULL.
+SELECT *
+FROM employees
+WHERE bonus IS NOT NULL;
+
+-- Q3. Display employee names and replace NULL bonuses with zero.
+SELECT employee_name,
+COALESCE(bonus,0) AS bonus
+FROM employees;
+
+
+-- Q4. Find employees who do not have a manager assigned.
+SELECT *
+FROM employees
+WHERE manager_id IS NULL;
+
+
+-- Q5. Calculate the total compensation of employees while handling NULL bonuses.
+SELECT 
+employee_name,
+salary + COALESCE(bonus,0) as Total_Compensation
+FROM employees
+
+
+-- Q6. Find employees who have either a NULL bonus or a bonus greater than 20,000.
+SELECT *
+FROM employees
+WHERE bonus IS NULL 
+OR bonus > 20000
+
+-- Q7. Display employee names and show 'Not Assigned' when their department is NULL.
+SELECT employee_name,
+COALESCE (department,'Not Assigned') AS department
+FROM employees;
+
+
+-- Q8. Find employees whose bonus is available and greater than 5,000.
+SELECT *
+FROM employees
+WHERE bonus IS NOT NULL
+AND bonus > 5000
+
+
+
+-- Q9. Display employee names and calculate their salary after adding a 10% bonus. 
+-- Treat NULL bonus as zero.
+SELECT employee_name,
+salary + 0.1 * COALESCE(bonus,0) AS SALARY_AND_BONUS
+FROM employees;
+
+
+-- Q10. Find employees who have a manager assigned but do not have a bonus.
+SELECT *
+FROM employees
+WHERE manager_id IS NOT NULL 
+AND bonus IS NULL;
