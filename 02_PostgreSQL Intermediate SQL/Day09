@@ -1,0 +1,83 @@
+-- Q1. Find departments having more than three employees.
+SELECT 
+department,
+COUNT (*) AS total_employees
+FROM employees
+GROUP BY department
+HAVING COUNT (*) > 3;
+
+
+-- Q2. Find departments whose average salary is greater than 70,000.
+SELECT 
+department,
+ROUND(AVG(salary),2) AS average_salary
+FROM employees
+GROUP BY department
+HAVING AVG(salary) > 70000;
+
+-- Q3. Find cities having more than two employees.
+SELECT 
+city,
+COUNT (*) AS Total_employees
+FROM employees
+GROUP BY city
+HAVING COUNT(*) > 2;
+
+-- Q4. Find departments where total salary expenditure exceeds 2,00,000.
+SELECT
+department, 
+SUM(salary) as Total_salary
+FROM employees
+GROUP BY department
+HAVING SUM(salary) > 200000;
+
+-- Q5. Find product categories having an average price greater than 5,000.
+SELECT 
+category,
+ROUND(AVG(price),2) as Average_price
+FROM products
+GROUP BY category
+HAVING AVG(price) > 5000;
+
+-- Q6. Find cities where total completed order revenue exceeds 50,000.
+SELECT 
+city,
+SUM(amount) as total_revenue
+FROM orders
+WHERE status='Completed'
+GROUP BY city
+HAVING SUM(amount) > 50000;
+
+-- Q7. Find departments having at least two employees earning more than 60,000.
+SELECT
+department,
+COUNT (*) as employee_count
+FROM employees
+WHERE salary > 60000
+GROUP BY department
+HAVING COUNT(*) > 2;
+
+-- Q8. Find departments where the difference between the highest and lowest
+-- salary is greater than 30,000.
+SELECT
+    department,
+    MAX(salary) - MIN(salary) AS salary_difference
+FROM employees
+GROUP BY department
+HAVING MAX(salary) - MIN(salary) > 30000;
+
+-- Q9. Find order statuses having more than four orders.
+SELECT
+    status,
+    COUNT(*) AS total_orders
+FROM orders
+GROUP BY status
+HAVING COUNT(*) > 4;
+
+-- Q10. Find product categories having a total stock greater than 100 units.
+SELECT
+    category,
+    SUM(stock) AS total_stock
+FROM products
+GROUP BY category
+HAVING SUM(stock) > 100;
