@@ -1,0 +1,129 @@
+-- Q1. Classify employees based on salary:
+-- - Above 80,000: High Salary
+-- - Above 50,000: Medium Salary
+-- - Otherwise: Low Salary
+
+SELECT 
+employee_name,
+salary,
+CASE
+WHEN 
+salary > 80000 THEN 'High Salary'
+WHEN
+salary> 50000 THEN 'Medium Salary'
+ELSE 'Low Salary'
+END AS salary_category
+FROM employees;
+
+
+-- Q2. Categorize employees based on age.
+SELECT
+employee_name,
+age,
+CASE
+WHEN age > 60 THEN 'Senior citizen'
+WHEN age BETWEEN 30 AND 60 THEN 'Adult'
+ELSE 'Youngster'
+END AS age_category
+FROM employees
+
+
+-- Q3. Identify employees who receive a bonus.
+SELECT
+employee_name,
+bonus,
+CASE
+WHEN bonus IS NULL THEN 'No bonus'
+WHEN bonus > 10000 THEN 'High bonus'
+ELSE 'Average Bonus'
+END AS bonus_category
+FROM employees
+
+
+-- Q4. Classify products based on their prices.
+SELECT 
+product_name,
+category,
+price,
+CASE 
+WHEN price > 50000 THEN 'Expensive'
+WHEN price  BETWEEN 10000 AND 50000 THEN 'Moderate'
+ELSE 'Cheap'
+END AS price_category
+FROM products
+
+
+-- Q5. Categorize orders based on their amount.
+SELECT 
+customer_name,
+status,
+amount,
+CASE
+WHEN amount > 50000 THEN 'High Value customer'
+WHEN amount BETWEEN 20000 AND 50000 THEN 'Moderate value Cistomer'
+ELSE 'Low value customer'
+END AS order_value
+FROM orders
+
+
+-- Q6. Count employees in each salary category using conditional aggregation.
+SELECT
+COUNT (*) FILTER(WHERE salary > 50000) AS high_salary,
+COUNT (*) FILTER(WHERE salary BETWEEN 30000 AND 50000) AS moderate_salary,
+COUNT (*) FILTER(WHERE salary < 30000) AS low_salary
+FROM employees
+
+
+-- Q7. Calculate total completed, pending and cancelled order revenue separately.
+SELECT
+    SUM(CASE WHEN status = 'Completed'
+        THEN amount ELSE 0 END) AS completed_revenue,
+
+    SUM(CASE WHEN status = 'Pending'
+        THEN amount ELSE 0 END) AS pending_revenue,
+
+    SUM(CASE WHEN status = 'Cancelled'
+        THEN amount ELSE 0 END) AS cancelled_revenue
+
+FROM orders;
+
+
+-- Q8.Calculate nuber of completed,pending and cancelled order.
+SELECT 
+COUNT (*) FILTER(WHERE status='Completed') AS Green_signal,
+COUNT (*) FILTER(WHERE status='Pending') AS Yellow_signal,
+COUNT (*) FILTER(WHERE status='Cancelled') AS Red_signal
+FROM orders
+
+-- Q9. Display employees and indicate whether they are eligible for a bonus 
+-- (salary greater than or equal to 60,000).
+SELECT
+employee_name,
+salary,
+CASE
+WHEN salary >= 60000 THEN 'Elegible for bonus'
+ELSE 'Not Elegible for Bonus'
+END AS bonus_status
+FROM employees
+
+
+-- Q10. Categorize products based on available stock.
+SELECT 
+product_name,
+stock,
+CASE 
+WHEN stock > 150 THEN 'full stock'
+WHEN STOCK BETWEEN 50 AND 150 THEN 'average stock'
+ELSE 'Low stock'
+END AS stock_status
+FROM products
+
+
+-- Q10. Calculate the total number of employees and the number of employees
+-- receiving bonuses in each department.
+SELECT
+department,
+COUNT (employee_name) AS Total_employee,
+COUNT(bonus) AS Total_bonus
+FROM employees
+GROUP BY department;
